@@ -1,6 +1,6 @@
 # MYPGPMS (HomeNest) Super Admin Panel
 
-A standalone Next.js web application for centralized platform administration, property oversight, SaaS subscription management, financial monitoring, and audit observability for the **MYPGPMS (HomeNest)** ecosystem.
+A standalone Next.js web application for centralized platform administration, property oversight, SaaS subscription management, financial monitoring, and audit observability for the **MYPGPMS (HomeNest)** platform.
 
 ---
 
@@ -13,9 +13,8 @@ A standalone Next.js web application for centralized platform administration, pr
 - [Environment Variables](#environment-variables)
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
-- [Architecture & Coding Standards](#architecture--coding-standards)
+- [Coding Standards](#coding-standards)
 - [Authentication & Security](#authentication--security)
-- [API Documentation](#api-documentation)
 
 ---
 
@@ -28,7 +27,7 @@ A standalone Next.js web application for centralized platform administration, pr
 | **Properties (PGs)** | `/properties` | Registered PG directory with search, status/type/city filtering, creation (`/properties/new`), editing (`/properties/[id]/edit`), detail view, and status transitions. |
 | **Subscriptions** | `/subscriptions` | SaaS subscription plan management (create, edit, activate/pause, and delete pricing tiers, limits, and features). |
 | **Platform Financials** | `/financials` | Platform-wide payment and transaction monitoring with status filtering, detail inspection, and report exports. |
-| **Audit Trail** | `/audits` | Filterable audit log across modules, actions, actors, and date ranges with before/after diff inspection. |
+| **Audit Trail** | `/audits` | Filterable audit log across modules, actions, actors, and date ranges with detail inspection. |
 | **Profile & Security** | `/profile` | Super Admin account details (name, phone, profile photo) and password management. |
 
 ---
@@ -49,7 +48,6 @@ A standalone Next.js web application for centralized platform administration, pr
 
 - **Node.js**: 18.x or higher (20.x recommended)
 - **npm**: 9.x or higher
-- **Backend Service**: Active HomeNest Backend running at `http://localhost:5000` (or configured via `NEXT_PUBLIC_BACKEND_URL`)
 
 ---
 
@@ -93,8 +91,8 @@ Defined in [`.env.example`](.env.example):
 | Variable | Description | Default |
 | :--- | :--- | :--- |
 | `NEXT_PUBLIC_APP_NAME` | Application display title | `"MYPGPMS Super Admin"` |
-| `NEXT_PUBLIC_BACKEND_URL` | Base URL for the backend REST API | `"http://localhost:5000/api/v1"` |
-| `NEXT_PUBLIC_SOCKET_URL` | Base URL for WebSocket / real-time connections | `"http://localhost:5000"` |
+| `NEXT_PUBLIC_BACKEND_URL` | Base backend URL | `"http://localhost:5000/api/v1"` |
+| `NEXT_PUBLIC_SOCKET_URL` | Base WebSocket URL | `"http://localhost:5000"` |
 
 ---
 
@@ -132,13 +130,12 @@ homenest_superadmin/
 │   ├── providers/              # App-level context & PrimeReact providers
 │   └── ui/                     # Reusable UI primitives (Button, FormInput, PageHeader, PhotoUpload, etc.)
 ├── hooks/                      # Custom React hooks
-├── lib/                        # API client, date/currency formatters, toast, and utilities
+├── lib/                        # Shared utilities, date/currency formatters, and toast helpers
 ├── public/                     # Static assets
-├── services/                   # Domain-isolated API service modules
-├── types/                      # TypeScript interfaces and API response types
+├── services/                   # Domain-grouped data services
+├── types/                      # TypeScript interfaces and domain types
 ├── proxy.ts                    # Route protection proxy/middleware
 ├── .env.example                # Environment variable template
-├── API_SPECIFICATION.md        # Backend endpoint and schema reference
 ├── eslint.config.mjs           # ESLint configuration
 ├── next.config.ts              # Next.js configuration
 ├── package.json                # Dependencies and npm scripts
@@ -147,18 +144,15 @@ homenest_superadmin/
 
 ---
 
-## Architecture & Coding Standards
+## Coding Standards
 
 - **Naming Conventions**:
   - Components: `PascalCase` exports; kebab-case filenames in `components/`.
   - Hooks: `use`-prefixed `camelCase` in `hooks/`.
   - Services & Types: Domain-grouped modules (`*.service.ts` in `services/`, `*.ts` in `types/`).
   - Constants: `UPPER_SNAKE_CASE` for module-level constants.
-- **API Layer**:
-  - All HTTP requests route through the centralized client in `lib/`, providing request deduplication, response caching where appropriate, automatic `401` token refresh handling, and consistent error surfacing via toast notifications.
-  - UI components must consume functions from `services/` rather than calling `fetch` directly.
 - **Component Design**:
-  - Shared primitives live in `components/ui/` and are reused across modules to preserve consistent spacing, typography, and emerald brand styling (`#175c46`).
+  - Shared primitives live in `components/ui/` and are reused across modules to maintain consistent spacing, typography, and emerald brand styling (`#175c46`).
   - Keep page components modular; extract complex forms, modals, and charts into `components/modules/`.
 - **Quality Checks**:
   - Before committing or deploying changes, verify that `npm run lint`, `npx tsc --noEmit`, and `npm run build` all pass with zero errors.
@@ -167,13 +161,6 @@ homenest_superadmin/
 
 ## Authentication & Security
 
-- **Isolated Sessions**: Super Admin authentication uses dedicated storage/cookie keys so sessions do not collide with regular property admin portals running on the same host.
+- **Isolated Sessions**: Super Admin authentication uses dedicated session storage/cookies so sessions do not collide with regular property admin portals running on the same host.
 - **Role Enforcement**: Access to `(dashboard)` routes is restricted to authenticated users with `super_admin` / `superadmin` role privileges; unauthorized or expired sessions are redirected to `/`.
 - **Credential Hygiene**: Never commit `.env` or `.env.local` files containing secrets or environment-specific credentials.
-
----
-
-## API Documentation
-
-- Backend repository: `D:\HomeNest_Backend`
-- For endpoint contracts, payload formats, and schema notes, see [API_SPECIFICATION.md](API_SPECIFICATION.md).
