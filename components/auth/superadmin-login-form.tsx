@@ -21,10 +21,10 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
-  const [errors, setErrors] = useState<{ email?: string; password?: string; rememberMe?: string }>({});
+  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   const validate = (): boolean => {
-    const errs: { email?: string; password?: string; rememberMe?: string } = {};
+    const errs: { email?: string; password?: string } = {};
     if (!email.trim()) {
       errs.email = 'Email address is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -32,9 +32,6 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
     }
     if (!password) {
       errs.password = 'Password is required';
-    }
-    if (!rememberMe) {
-      errs.rememberMe = 'Please check Remember me to sign in';
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -44,6 +41,11 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
     e.preventDefault();
     setFormError(null);
     if (!validate()) return;
+
+    if (!rememberMe) {
+      toast.warn('Please check the "Remember me" checkbox to proceed with sign in.');
+      return;
+    }
 
     setLoading(true);
     try {
@@ -118,14 +120,7 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
               id="keep-signed-in"
               label="Remember me"
               checked={rememberMe}
-              onChange={(checked) => {
-                setRememberMe(checked);
-                if (checked && errors.rememberMe) {
-                  setErrors((prev) => ({ ...prev, rememberMe: undefined }));
-                }
-              }}
-              required
-              error={errors.rememberMe}
+              onChange={(checked) => setRememberMe(checked)}
             />
           </div>
 
