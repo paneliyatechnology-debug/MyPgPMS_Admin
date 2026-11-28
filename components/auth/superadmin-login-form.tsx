@@ -20,10 +20,11 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [errors, setErrors] = useState<{ email?: string; password?: string; rememberMe?: string }>({});
 
   const validate = (): boolean => {
-    const errs: { email?: string; password?: string } = {};
+    const errs: { email?: string; password?: string; rememberMe?: string } = {};
     if (!email.trim()) {
       errs.email = 'Email address is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -32,12 +33,16 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
     if (!password) {
       errs.password = 'Password is required';
     }
+    if (!rememberMe) {
+      errs.rememberMe = 'Please check Remember me to sign in';
+    }
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (!validate()) return;
 
     setLoading(true);
@@ -48,8 +53,13 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
       );
       toast.success(`Welcome back, ${data.user.name || 'Super Admin'}!`);
       router.replace('/dashboard');
-    } catch {
-      // error is automatically handled
+    } catch (err) {
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : 'Unable to sign in. Please check your credentials and try again.';
+      setFormError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -79,6 +89,7 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
+              if (formError) setFormError(null);
               if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
             }}
             placeholder="Enter your email address"
@@ -93,6 +104,7 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);
+              if (formError) setFormError(null);
               if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
             }}
             placeholder="Enter your password"
@@ -106,7 +118,14 @@ export const SuperAdminLoginForm: React.FC<SuperAdminLoginFormProps> = ({ classN
               id="keep-signed-in"
               label="Remember me"
               checked={rememberMe}
-              onChange={(checked) => setRememberMe(checked)}
+              onChange={(checked) => {
+                setRememberMe(checked);
+                if (checked && errors.rememberMe) {
+                  setErrors((prev) => ({ ...prev, rememberMe: undefined }));
+                }
+              }}
+              required
+              error={errors.rememberMe}
             />
           </div>
 

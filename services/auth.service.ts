@@ -14,13 +14,18 @@ import {
   setUserCookie,
 } from '@/lib/cookies';
 
+const isSuperAdminRole = (role?: string | null): boolean => {
+  const normalized = (role || '').trim().toLowerCase();
+  return normalized === 'super_admin' || normalized === 'superadmin';
+};
+
 export const authService = {
   async login(credentials: LoginCredentials, rememberMe: boolean = true): Promise<AuthData> {
     const res = await apiClient<AuthResponse>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
       skipAuth: true,
-      showErrorToast: true,
+      showErrorToast: false,
       showSuccessToast: false,
     });
 
@@ -28,12 +33,10 @@ export const authService = {
       throw new ApiError('Invalid response received from server', 500);
     }
 
-    const role = (res.data.user.role || '').toLowerCase();
-    const isSuperAdmin = role === 'super_admin' || role === 'superadmin';
-
-    if (!isSuperAdmin) {
+    if (!isSuperAdminRole(res.data.user.role)) {
+      clearAuthCookies();
       throw new ApiError(
-        'Access Denied: You do not have Super Admin privileges to access this portal.',
+        'Access Denied: Only Super Admin accounts can log in to this portal.',
         403
       );
     }
@@ -49,6 +52,13 @@ export const authService = {
     });
 
     if (res.data) {
+      if (!isSuperAdminRole(res.data.role)) {
+        clearAuthCookies();
+        throw new ApiError(
+          'Access Denied: Only Super Admin accounts can access this portal.',
+          403
+        );
+      }
       setUserCookie(res.data);
       return res.data;
     }
