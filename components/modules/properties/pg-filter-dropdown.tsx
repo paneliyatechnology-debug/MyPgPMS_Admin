@@ -73,7 +73,7 @@ export const PgFilterDropdown: React.FC<PgFilterDropdownProps> = ({
   onChange,
   options,
   label = 'PG Property',
-  placeholder = 'Select PG',
+  placeholder = 'Select PG property',
   required = false,
   disabled = false,
   error,

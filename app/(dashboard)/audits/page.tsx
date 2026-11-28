@@ -250,7 +250,7 @@ export default function AuditsPage() {
               setPage(1);
             }}
             options={moduleOptions}
-            placeholder="All"
+            placeholder="Select module"
           />
 
           <SelectDropdown
@@ -262,7 +262,7 @@ export default function AuditsPage() {
               setPage(1);
             }}
             options={actionOptions}
-            placeholder="All"
+            placeholder="Select action"
           />
 
           <SelectDropdown
@@ -274,7 +274,7 @@ export default function AuditsPage() {
               setPage(1);
             }}
             options={userOptions}
-            placeholder="All"
+            placeholder="Select user"
           />
 
           <div className="w-full space-y-1.5">

@@ -174,7 +174,7 @@ export default function FinancialsPage() {
               { label: 'Overdue', value: 'overdue' },
               { label: 'Refunded', value: 'refunded' },
             ]}
-            placeholder="Status"
+            placeholder="Select status"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function FinancialsPage() {
               { label: 'Card', value: 'card' },
               { label: 'Bank Transfer', value: 'bank_transfer' },
             ]}
-            placeholder="Payment Method"
+            placeholder="Select payment method"
           />
         </div>
 
@@ -203,7 +203,7 @@ export default function FinancialsPage() {
               setSearch(val);
               setPage(1);
             }}
-            placeholder="Search invoice, resident, PG..."
+            placeholder="Search by invoice, resident, or PG..."
           />
         </div>
 

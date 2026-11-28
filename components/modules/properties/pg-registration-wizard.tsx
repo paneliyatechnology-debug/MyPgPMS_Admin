@@ -412,7 +412,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setName(e.target.value);
                     if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
                   }}
-                  placeholder="e.g. Sunita Mehra"
+                  placeholder="Enter owner's full name"
                   error={errors.name}
                   required
                 />
@@ -427,7 +427,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                       setEmail(e.target.value);
                       if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                     }}
-                    placeholder="sunita.mehra@example.com"
+                    placeholder="Enter owner's email address"
                     error={errors.email}
                     required
                   />
@@ -455,7 +455,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                       setPassword(e.target.value);
                       if (errors.password) setErrors((prev) => ({ ...prev, password: '' }));
                     }}
-                    placeholder="Minimum 6 characters or leave blank"
+                    placeholder="Enter password (min. 6 characters) or leave blank"
                     error={errors.password}
                   />
                 )}
@@ -465,7 +465,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   label="Owner Residential Address"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  placeholder="e.g. 101 Owner Enclave, Ahmedabad"
+                  placeholder="Enter owner's residential address"
                 />
 
                 <RadioGroup
@@ -527,7 +527,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setPgName(e.target.value);
                     if (errors.pgName) setErrors((prev) => ({ ...prev, pgName: '' }));
                   }}
-                  placeholder="e.g. HouseNest Sunshine PG"
+                  placeholder="Enter PG facility name"
                   error={errors.pgName}
                   required
                 />
@@ -540,7 +540,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setPgPhone(e.target.value);
                     if (errors.pgPhone) setErrors((prev) => ({ ...prev, pgPhone: '' }));
                   }}
-                  placeholder="e.g. 9876543221"
+                  placeholder="Enter 10-digit contact number"
                   error={errors.pgPhone}
                 />
               </div>
@@ -567,7 +567,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   setPgAddress(e.target.value);
                   if (errors.pgAddress) setErrors((prev) => ({ ...prev, pgAddress: '' }));
                 }}
-                placeholder="Plot 45, Near St. Xavier College"
+                placeholder="Enter street address or landmark"
                 error={errors.pgAddress}
                 required
               />
@@ -581,7 +581,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setPgCity(e.target.value);
                     if (errors.pgCity) setErrors((prev) => ({ ...prev, pgCity: '' }));
                   }}
-                  placeholder="e.g. Ahmedabad"
+                  placeholder="Enter city"
                   error={errors.pgCity}
                   required
                 />
@@ -594,7 +594,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setPgState(e.target.value);
                     if (errors.pgState) setErrors((prev) => ({ ...prev, pgState: '' }));
                   }}
-                  placeholder="e.g. Gujarat"
+                  placeholder="Enter state"
                   error={errors.pgState}
                   required
                 />
@@ -607,7 +607,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setPgPincode(e.target.value);
                     if (errors.pgPincode) setErrors((prev) => ({ ...prev, pgPincode: '' }));
                   }}
-                  placeholder="380009"
+                  placeholder="Enter 6-digit PIN code"
                   error={errors.pgPincode}
                   required
                 />
@@ -655,7 +655,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                       setTotalRooms(e.target.value);
                       if (errors.totalRooms) setErrors((prev) => ({ ...prev, totalRooms: '' }));
                     }}
-                    placeholder="e.g. 25"
+                    placeholder="Enter total rooms (e.g. 25)"
                     error={errors.totalRooms}
                   />
 
@@ -668,7 +668,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                       setTotalBeds(e.target.value);
                       if (errors.totalBeds) setErrors((prev) => ({ ...prev, totalBeds: '' }));
                     }}
-                    placeholder="e.g. 50"
+                    placeholder="Enter total beds (e.g. 50)"
                     error={errors.totalBeds}
                   />
                 </div>
@@ -706,7 +706,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   label="Amenities List (Comma separated)"
                   value={amenitiesText}
                   onChange={(e) => setAmenitiesText(e.target.value)}
-                  placeholder="Wi-Fi, AC, Meals, Laundry"
+                  placeholder="Enter amenities separated by commas (e.g. Wi-Fi, AC, Laundry)"
                 />
 
                 <div className="flex flex-col gap-1.5 w-full">
@@ -718,7 +718,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     rows={3}
                     value={rules}
                     onChange={(e) => setRules(e.target.value)}
-                    placeholder="e.g. Curfew at 10:30 PM. No loud music after 11 PM."
+                    placeholder="Enter house rules, curfew timings, and visitor policies..."
                     className="p-inputtext w-full resize-none"
                   />
                 </div>
@@ -769,7 +769,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   setPgUpiId(e.target.value);
                   if (errors.pgUpiId) setErrors((prev) => ({ ...prev, pgUpiId: '' }));
                 }}
-                placeholder="e.g. jasminkorat204@oksbi"
+                placeholder="Enter UPI ID (e.g. username@bank)"
                 error={errors.pgUpiId}
               />
 
@@ -781,7 +781,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   setPgBankName(e.target.value);
                   if (errors.pgBankName) setErrors((prev) => ({ ...prev, pgBankName: '' }));
                 }}
-                placeholder="e.g. State Bank of India"
+                placeholder="Enter bank name"
                 error={errors.pgBankName}
               />
 
@@ -795,7 +795,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setErrors((prev) => ({ ...prev, pgAccountNumber: '' }));
                   }
                 }}
-                placeholder="e.g. 38291048592"
+                placeholder="Enter bank account number"
                 error={errors.pgAccountNumber}
               />
 
@@ -807,7 +807,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                   setPgIfscCode(e.target.value);
                   if (errors.pgIfscCode) setErrors((prev) => ({ ...prev, pgIfscCode: '' }));
                 }}
-                placeholder="e.g. SBIN0001234"
+                placeholder="Enter 11-character IFSC code"
                 error={errors.pgIfscCode}
               />
 
@@ -821,7 +821,7 @@ export const PgRegistrationWizard: React.FC<PgRegistrationWizardProps> = ({
                     setErrors((prev) => ({ ...prev, pgAccountHolderName: '' }));
                   }
                 }}
-                placeholder="e.g. Jasmin Patel"
+                placeholder="Enter account holder name"
                 error={errors.pgAccountHolderName}
                 containerClassName="sm:col-span-2"
               />

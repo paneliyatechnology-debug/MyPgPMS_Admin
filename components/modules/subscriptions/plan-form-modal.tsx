@@ -169,7 +169,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
           label="Plan Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Growth Pro Plan"
+          placeholder="Enter plan name (e.g. Growth Pro Plan)"
           error={errors.name}
           required
         />
@@ -179,7 +179,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
           label="Short Description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Describe what this plan includes"
+          placeholder="Enter a short description"
         />
 
         <div className="grid grid-cols-2 gap-3">
@@ -211,7 +211,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
             label="Duration"
             value={duration}
             onChange={(e) => setDuration(e.target.value)}
-            placeholder="e.g. 1 Month"
+            placeholder="Enter plan duration (e.g. 1 Month)"
             error={errors.duration}
             required
           />
@@ -224,7 +224,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
             type="number"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            placeholder="4999"
+            placeholder="Enter price in INR (e.g. 4999)"
             error={errors.price}
             required
           />
@@ -242,7 +242,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
                   { label: 'Platform-wide (All PGs)', value: '' },
                   ...properties.map((pg) => ({ label: pg.name, value: String(pg.id) })),
                 ]}
-                placeholder="Select property"
+                placeholder="Select target property"
               />
             </div>
           )}
@@ -257,7 +257,7 @@ export const PlanFormModal: React.FC<PlanFormModalProps> = ({
             onChange={(e) => setFeaturesStr(e.target.value)}
             rows={3}
             className="w-full text-xs rounded-lg border border-gray-200 p-2.5 focus:border-[#175c46] focus:ring-1 focus:ring-[#175c46] outline-none"
-            placeholder="WiFi Access, Laundry service, Housekeeping, Priority support..."
+            placeholder="Enter included features (e.g. WiFi Access, Laundry service, Housekeeping)..."
           />
         </div>
       </form>

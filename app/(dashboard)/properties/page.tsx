@@ -160,7 +160,7 @@ export default function PropertiesPage() {
             { label: 'Girls PG', value: 'girls' },
             { label: 'Other', value: 'other' },
           ]}
-          placeholder="Property Type"
+          placeholder="Select property type"
         />
 
         <SelectDropdown
@@ -176,7 +176,7 @@ export default function PropertiesPage() {
             { label: 'Suspended', value: 'suspended' },
             { label: 'Inactive', value: 'inactive' },
           ]}
-          placeholder="Status"
+          placeholder="Select status"
         />
 
         <SelectDropdown
@@ -189,7 +189,7 @@ export default function PropertiesPage() {
             { label: 'All Cities', value: '' },
             ...cities.map((c) => ({ label: c, value: c })),
           ]}
-          placeholder="City"
+          placeholder="Select city"
         />
 
         <div className="flex items-center gap-2">
@@ -200,7 +200,7 @@ export default function PropertiesPage() {
                 setSearch(val);
                 setPage(1);
               }}
-              placeholder="Search PG name, city, owner..."
+              placeholder="Search by PG name, city, or owner..."
             />
           </div>
           {hasActiveFilters && <ClearFilterButton onClick={clearFilters} />}

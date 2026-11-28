@@ -166,7 +166,7 @@ export default function ProfilePage() {
                   label="Full Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Super Administrator"
+                  placeholder="Enter your full name"
                   required
                 />
 
@@ -175,7 +175,7 @@ export default function ProfilePage() {
                   label="Phone Number"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 98765 43210"
+                  placeholder="Enter your mobile number"
                   required
                 />
               </div>
@@ -187,7 +187,7 @@ export default function ProfilePage() {
                   type="email"
                   value={email}
                   disabled
-                  placeholder="superadmin@mypgpms.com"
+                  placeholder="Enter your email address"
                 />
                 <p className="text-[11px] text-gray-400 mt-1.5">
                   Email address is pinned to the Super Admin primary identity.
@@ -224,7 +224,7 @@ export default function ProfilePage() {
                 label="Current Password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="••••••••••••"
+                placeholder="Enter current password"
                 required
               />
 
@@ -233,7 +233,7 @@ export default function ProfilePage() {
                 label="New Password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
+                placeholder="Enter new password (min. 6 characters)"
                 required
               />
 
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                 label="Confirm New Password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Re-type new password"
+                placeholder="Re-enter new password"
                 required
               />
             </div>
