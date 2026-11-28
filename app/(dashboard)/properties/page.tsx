@@ -147,15 +147,6 @@ export default function PropertiesPage() {
 
       {/* Filter and Search Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center">
-        <SearchInput
-          value={search}
-          onChange={(val) => {
-            setSearch(val);
-            setPage(1);
-          }}
-          placeholder="Search PG name, city, owner..."
-        />
-
         <SelectDropdown
           value={typeFilter}
           onChange={(e) => {
@@ -188,19 +179,30 @@ export default function PropertiesPage() {
           placeholder="Status"
         />
 
+        <SelectDropdown
+          value={cityFilter}
+          onChange={(e) => {
+            setCityFilter(e.target.value);
+            setPage(1);
+          }}
+          options={[
+            { label: 'All Cities', value: '' },
+            ...cities.map((c) => ({ label: c, value: c })),
+          ]}
+          placeholder="City"
+        />
+
         <div className="flex items-center gap-2">
-          <SelectDropdown
-            value={cityFilter}
-            onChange={(e) => {
-              setCityFilter(e.target.value);
-              setPage(1);
-            }}
-            options={[
-              { label: 'All Cities', value: '' },
-              ...cities.map((c) => ({ label: c, value: c })),
-            ]}
-            placeholder="City"
-          />
+          <div className="flex-1 min-w-0">
+            <SearchInput
+              value={search}
+              onChange={(val) => {
+                setSearch(val);
+                setPage(1);
+              }}
+              placeholder="Search PG name, city, owner..."
+            />
+          </div>
           {hasActiveFilters && <ClearFilterButton onClick={clearFilters} />}
         </div>
       </div>

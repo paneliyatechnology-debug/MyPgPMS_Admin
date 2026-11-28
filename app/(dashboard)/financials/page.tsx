@@ -160,17 +160,6 @@ export default function FinancialsPage() {
           />
         </div>
 
-        <div className="flex-1 min-w-[200px]">
-          <SearchInput
-            value={search}
-            onChange={(val) => {
-              setSearch(val);
-              setPage(1);
-            }}
-            placeholder="Search invoice, resident, PG..."
-          />
-        </div>
-
         <div className="w-full sm:w-48">
           <SelectDropdown
             value={statusFilter}
@@ -204,6 +193,17 @@ export default function FinancialsPage() {
               { label: 'Bank Transfer', value: 'bank_transfer' },
             ]}
             placeholder="Payment Method"
+          />
+        </div>
+
+        <div className="flex-1 min-w-[200px]">
+          <SearchInput
+            value={search}
+            onChange={(val) => {
+              setSearch(val);
+              setPage(1);
+            }}
+            placeholder="Search invoice, resident, PG..."
           />
         </div>
 
