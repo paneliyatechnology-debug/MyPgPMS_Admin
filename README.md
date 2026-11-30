@@ -28,6 +28,7 @@ A standalone Next.js web application for centralized platform administration, pr
 | **Subscriptions** | `/subscriptions` | SaaS subscription plan management (create, edit, activate/pause, and delete pricing tiers, limits, and features). |
 | **Platform Financials** | `/financials` | Platform-wide payment and transaction monitoring with status filtering, detail inspection, and report exports. |
 | **Audit Trail** | `/audits` | Filterable audit log across modules, actions, actors, and date ranges with detail inspection. |
+| **Inquiries** | `/inquiries` | Public website contact submissions, onboarding requests, KPI status tracking, and resolution notes. |
 | **Profile & Security** | `/profile` | Super Admin account details (name, phone, profile photo) and password management. |
 
 ---
